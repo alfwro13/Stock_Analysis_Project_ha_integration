@@ -262,7 +262,7 @@ This integration is a pure API consumer of the parent Stock Analysis Project app
 - `GET /api/system/market-status`
 - `GET /api/accounts/list-with-metrics` (Phase 2 — per-Trading-account metrics)
 - `GET /api/accounts/holdings-list` (Phase 3 — per-holding metrics across all Trading accounts)
-- `POST /api/accounts/holding-price-limit` (Phase 3 — sets a holding's Low/High Limit)
+- `POST /api/accounts/holding-price-limit` (Phase 3 — sets a holding's Low/High Limit; returns `400` for a limit <= 0 or when the result, merged with the stored row, has low >= high, so Low and High are set one call at a time in an order that keeps low < high)
 - `GET /api/accounts/other-accounts-list` (Phase 4 — current value + basic performance for every Pension/House account)
 - `GET /api/market-regime/current` (Phase 5 — HMM Bull/Chop/Crash label plus US/UK Normal/Volatile/Crash turbulence classification)
 - `GET /api/macro-conditions` (Phase 5 — sovereign-yield threat levels, Treasury auction demand, Fear & Greed)
