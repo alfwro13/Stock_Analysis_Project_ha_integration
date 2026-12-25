@@ -167,9 +167,9 @@ One shared **Market Health** device, linked via `via_device` to the Stock Analys
 
 | Entity | State | Key attributes |
 |---|---|---|
-| Market Regime | HMM price-action regime: `Bull`, `Chop`, or `Crash` | `probability`, `as_of`, `last_change_date`, `last_change_from`, `last_change_to` |
-| US Market Classification | EWMA-turbulence classification: `Normal`, `Volatile`, or `Crash` — a different taxonomy from Market Regime, computed from realized S&P 500 volatility | — |
-| UK Market Classification | Same classification (`Normal`/`Volatile`/`Crash`), computed from realized FTSE 100 volatility | — |
+| Market Regime | HMM price-action regime: `Bull`, `Chop`, or `High Volatility` | `probability`, `as_of`, `last_change_date`, `last_change_from`, `last_change_to` |
+| US Market Classification | Market Volatility of the S&P 500, the size of its recent daily moves as a yearly rate: `Normal` (below 20%), `Raised` (20% to under 35%), or `Extreme` (35% or more). It does not show direction, and is a separate scale from Market Regime | — |
+| UK Market Classification | The same Market Volatility levels (`Normal`/`Raised`/`Extreme`) for the FTSE 100 | — |
 | US 10Y Treasury | Yield threat level: `Low`, `Elevated`, or `High` (mapped from the backend's raw `GREEN`/`YELLOW`/`RED`), based on the 10-year Treasury yield's level and 3-day velocity | `raw_level`, `yield_velocity_bps`, `tyx_close`, `tnx_close`, `as_of` |
 | UK 10Y Gilt | Same threat-level mapping, based on the UK 10-year Gilt yield | `raw_level`, `yield_velocity_bps`, `uk_gilt_close`, `as_of` |
 | US Treasury Auction Demand | `Healthy` or `Weakness Detected`, based on whether any of the last 6 US Treasury auctions (any maturity, within 30 days) showed weak bid-to-cover or a wide yield tail; `Unknown` if there's no auction in that window to judge | `recent_auctions` (list of the underlying auction rows) |

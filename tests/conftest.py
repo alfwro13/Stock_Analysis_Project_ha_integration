@@ -222,7 +222,7 @@ SAMPLE_MARKET_REGIME = {
     "status": "success",
     "current": {
         "state": 0, "label": "Bull", "probability": 0.87, "as_of": "2026-07-03",
-        "us_regime_label": "Normal", "uk_regime_label": "Volatile",
+        "us_regime_label": "Normal", "uk_regime_label": "Raised",
     },
     "last_change": {"date": "2026-06-20", "from_label": "Chop", "to_label": "Bull"},
 }

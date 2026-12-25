@@ -129,7 +129,7 @@ class StockAnalysisAPI:
         return await self._get("/api/accounts/other-accounts-list")
 
     async def get_market_regime(self) -> dict[str, Any]:
-        """Fetch the latest HMM regime state plus US/UK turbulence classification (Phase 5)."""
+        """Fetch the latest HMM regime state plus US/UK Market Volatility level (Phase 5)."""
         return await self._get("/api/market-regime/current")
 
     async def get_macro_conditions(self) -> dict[str, Any]:
