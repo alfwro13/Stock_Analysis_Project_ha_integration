@@ -652,8 +652,8 @@ async def test_market_health_creates_7_sensors_on_shared_device(
 
 
 async def test_market_regime_sensor_value_and_attributes(hass: HomeAssistant, mock_api) -> None:
-    """Market Regime sensor state is the HMM label, not the turbulence-classifier label —
-    both are distinct 'Crash'-containing taxonomies on the same backend row, the exact shape of
+    """Market Regime sensor state is the HMM label, not the Market Volatility level —
+    both are distinct labels on the same backend row, the exact shape of
     bug that bit Phase 1's field-swap."""
     entry = await _setup(hass, mock_api)
     registry = er.async_get(hass)
@@ -673,7 +673,7 @@ async def test_market_regime_sensor_value_and_attributes(hass: HomeAssistant, mo
     assert state.attributes.get("last_change_to") == "Bull"
 
 
-async def test_us_uk_market_classification_sensors_use_turbulence_label(
+async def test_us_uk_market_classification_sensors_use_volatility_label(
     hass: HomeAssistant, mock_api
 ) -> None:
     """US/UK Market Classification sensors read us/uk_regime_label, not the HMM's own label."""
@@ -691,7 +691,7 @@ async def test_us_uk_market_classification_sensors_use_turbulence_label(
         if e.unique_id == f"sap_uk_market_classification_{entry.entry_id}"
     )
     assert hass.states.get(us_entity.entity_id).state == "Normal"
-    assert hass.states.get(uk_entity.entity_id).state == "Volatile"
+    assert hass.states.get(uk_entity.entity_id).state == "Raised"
 
 
 async def test_us_10y_treasury_and_uk_10y_gilt_map_threat_level_to_low_elevated_high(
